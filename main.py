@@ -133,14 +133,17 @@ def analysis_result_save(result: dict = None,
         total = sum(len(v) for v in result.values())
         print(f"Найдены расхождения: файлов: {len(result)}, записей: {total}")
         for fname, lines in result.items():
-            # fname = shops_name.get(fname[:2], 'unknown') + fname[2:]
             print(f"\n[{fname}] {len(lines)} несовпадений:")
             for s in lines[:10]:  # первые 10 для наглядности
                 print(" ", s)
         # Сохраняем полный результат в JSON
-        with open(j_out, 'w', encoding='utf-8') as f:
+        with open(j_out, 'w', encoding='cp1251') as f:
             json.dump(result, f, ensure_ascii=False, indent=2)
         print(f"\nПолный результат сохранён в: {j_out.resolve()}")
+        with open('data.txt', 'w', encoding='cp1251') as f:
+            for key, value in result.items():
+                for elem in value:
+                    f.write(f'{key};{elem}\n')
     else:
         print("Расхождений не найдено.")
 
